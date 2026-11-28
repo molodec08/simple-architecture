@@ -1,13 +1,17 @@
 # TV Shows · Simple Architecture
 
 Учебный проект для отработки **простой модульной архитектуры фронтенда**.
-Приложение показывает каталог сериалов из [TVmaze API](https://www.tvmaze.com/api):
-список с пагинацией, поиск и подробную карточку сериала с актёрским составом.
+В приложении есть каталог сериалов с пагинацией, поиск, карточка сериала с актёрским
+составом и избранное. Данные из [TVmaze API](https://www.tvmaze.com/api) получает
+отдельный backend на NestJS.
 
 **Стек:** React 19 (React Compiler) · TypeScript · Vite · TanStack Router ·
 TanStack Query · Tailwind CSS 4 · shadcn/ui · i18next (ru / en) · oxlint
 
 ## Быстрый старт
+
+В соседнем репозитории `../simple-architecture-backend` запустите `npm run start:dev`.
+Vite проксирует запросы `/api` на `http://localhost:3000`.
 
 ```bash
 npm install
@@ -27,29 +31,24 @@ npm run dev        # http://localhost:5173
 
 ```
 src/
-├── app/        композиция: маршруты, layout, провайдеры
-├── features/   сценарии: show-list, show-search, show-details, language-switcher
-├── services/   переиспользуемая бизнес-логика: show
-└── shared/     инфраструктура: api, ui-kit (shadcn), i18n, lib, config
+├── app/          маршруты, дерево экранов и провайдеры
+├── components/   компоненты, используемые в нескольких ветках экранов
+├── model/        общие доменные типы и мапперы
+└── shared/       API-клиент, UI-kit, i18n, утилиты и конфигурация
 ```
 
-Импорт разрешён только сверху вниз. Фичи не знают друг о друге. Модули
-доступны снаружи только через свой `index.ts`. Эти правила проверяет `npm run lint`.
+Код экрана находится в `src/app/routes/` рядом с его маршрутом. Компонент
+показывает данные во View, готовит пропсы в Presenter и вызывает операции через таски.
+Public API компонентов и моделей находится в их `index.ts`.
 
 ## Документация
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): слои, правила, потоки данных,
-  как добавить новую фичу
-- [docs/TECH_STACK.md](docs/TECH_STACK.md): как устроены и как использовать
-  TanStack Router/Query, shadcn/ui, i18n и TVmaze API
-- [CLAUDE.md](CLAUDE.md): короткая выжимка правил для Claude Code
-  (и для людей, которым лень читать всё остальное)
+- Правила работы с репозиторием для Codex — [AGENTS.md](AGENTS.md).
+- Слои, структура и граница frontend/backend — [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- Роутинг, загрузка данных, UI-kit, локализация и контракт API — [docs/TECH_STACK.md](docs/TECH_STACK.md).
 
 ## Идеи для практики
 
-- Тёмная тема и переключатель темы (feature `theme-switcher`).
 - Список эпизодов на странице сериала (`GET /shows/:id/episodes`).
-- «Избранное» в `localStorage`. Используется и в карточке, и в отдельном
-  разделе. Хорошая задача, чтобы решить, что идёт в `services`, а что в `features`.
 - Страница актёра (`GET /people/:id`) с переходом из блока «В ролях».
 - Бесконечная прокрутка каталога через `useInfiniteQuery`.

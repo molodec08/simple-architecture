@@ -19,6 +19,8 @@ type QueryParams = Record<string, string | number | boolean | undefined>
 
 type RequestOptions = {
   params?: QueryParams
+  body?: object
+  headers?: Record<string, string>
   signal?: AbortSignal
 }
 
@@ -32,8 +34,13 @@ export const createHttpClient = (baseUrl: string) => {
     return url
   }
 
-  const request = async <T>(method: string, path: string, { params, signal }: RequestOptions = {}): Promise<T> => {
-    const response = await fetch(buildUrl(path, params), { method, signal })
+  const request = async <T>(method: string, path: string, { params, signal, body, headers }: RequestOptions = {}): Promise<T> => {
+    const response = await fetch(buildUrl(path, params), {
+      method,
+      signal,
+      headers: body ? { ...headers, 'Content-Type': 'application/json' } : headers,
+      body: body ? JSON.stringify(body) : undefined,
+    })
 
     if (!response.ok) {
       throw new ApiError(response.status, `${method} ${path} failed with status ${response.status}`)

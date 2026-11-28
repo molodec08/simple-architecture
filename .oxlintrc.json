@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": [
+    "import",
     "react",
     "typescript",
     "oxc"
@@ -10,6 +11,7 @@
     "src/app/routeTree.gen.ts"
   ],
   "rules": {
+    "import/no-cycle": "error",
     "react/rules-of-hooks": "error",
     "react/only-export-components": [
       "warn",
@@ -21,6 +23,10 @@
       "error",
       {
         "patterns": [
+          {
+            "group": ["@/session/**"],
+            "message": "Сессию импортируйте через её публичный интерфейс: @/session."
+          },
           {
             "group": [
               "**/[A-Z]*/*",
@@ -57,6 +63,8 @@
             "patterns": [
               {
                 "group": [
+                  "@/session",
+                  "@/session/**",
                   "@/app",
                   "@/app/**",
                   "@/components",
@@ -84,6 +92,8 @@
             "patterns": [
               {
                 "group": [
+                  "@/session",
+                  "@/session/**",
                   "@/app",
                   "@/app/**",
                   "@/components",
@@ -113,6 +123,10 @@
           "error",
           {
             "patterns": [
+              {
+                "group": ["@/session/**"],
+                "message": "Сессию импортируйте через её публичный интерфейс: @/session."
+              },
               {
                 "group": [
                   "@/app",
@@ -177,6 +191,8 @@
               },
               {
                 "group": [
+                  "@/session",
+                  "@/session/**",
                   "@/app",
                   "@/app/**",
                   "@/components",

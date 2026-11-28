@@ -1,6 +1,6 @@
 import { env } from '@/shared/config'
 import { createHttpClient } from '../http-client'
-import type { ShowDetailsDto, ShowDto, ShowsPageDto, ToggleFavoriteDto } from './types'
+import type { SessionDto, ShowDetailsDto, ShowDto, ShowsPageDto, ToggleFavoriteDto } from './types'
 
 const http = createHttpClient(env.apiUrl)
 
@@ -19,8 +19,18 @@ export const showsApi = {
   getShow: (id: number, signal?: AbortSignal) => http.get<ShowDetailsDto>(`/shows/${id}`, { signal }),
 }
 
-export const favoritesApi = {
-  getAll: (signal?: AbortSignal) => http.get<ShowDto[]>('/favorites', { signal }),
+export const authApi = {
+  session: (signal?: AbortSignal) => http.get<SessionDto>('/auth/session', { signal }),
+  login: (email: string) => http.post<SessionDto<{ email: string }>>('/auth/login', { body: { email } }),
+  logout: () => http.post<SessionDto<null>>('/auth/logout'),
+}
 
-  toggle: (showId: number) => http.post<ToggleFavoriteDto>(`/favorites/${showId}/toggle`),
+export const favoritesApi = {
+  getAll: (email: string, signal?: AbortSignal) =>
+    http.get<ShowDto[]>('/favorites', { signal, headers: { 'X-Favorites-Account': encodeURIComponent(email) } }),
+
+  toggle: (email: string, showId: number) =>
+    http.post<ToggleFavoriteDto>(`/favorites/${showId}/toggle`, {
+      headers: { 'X-Favorites-Account': encodeURIComponent(email) },
+    }),
 }

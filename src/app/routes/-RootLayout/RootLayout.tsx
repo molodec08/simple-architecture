@@ -1,6 +1,7 @@
 import { Link, Outlet } from '@tanstack/react-router'
 import { TvIcon } from 'lucide-react'
 import { Toaster } from '@/shared/ui/kit/sonner'
+import { AccountControls } from './AccountControls'
 import { Devtools } from './Devtools'
 import { FavoritesLink } from './FavoritesLink'
 import { LanguageSwitcher } from './LanguageSwitcher'
@@ -19,14 +20,15 @@ export const RootLayout = () => {
       </div>
 
       <header className="sticky top-0 z-20 border-b border-border/60 bg-background/70 backdrop-blur-xl">
-        <div className="container mx-auto flex h-16 items-center justify-between gap-4 px-4">
+        <div className="container mx-auto flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2">
           <Link to="/" className="flex items-center gap-2.5 text-lg font-bold tracking-tight">
             <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-primary to-highlight text-white shadow-lg shadow-primary/30">
               <TvIcon className="size-5" />
             </span>
             {appTitle}
           </Link>
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <AccountControls />
             <FavoritesLink />
             <LanguageSwitcher />
             <ThemeSwitcher />

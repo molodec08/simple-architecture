@@ -3,6 +3,8 @@
  * (репозиторий simple-architecture-backend). Описание эндпоинтов — в docs/TECH_STACK.md.
  */
 
+export type SessionDto<User = { email: string } | null> = { user: User }
+
 export type ShowDto = {
   id: number
   name: string

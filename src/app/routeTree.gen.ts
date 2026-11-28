@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FavoritesRouteImport } from './routes/favorites'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as ShowsShowIdRouteImport } from './routes/shows/$showId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const FavoritesRoute = FavoritesRouteImport.update({
   path: '/favorites',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShowsShowIdRoute = ShowsShowIdRouteImport.update({
   id: '/shows/$showId',
   path: '/shows/$showId',
@@ -32,30 +38,34 @@ const ShowsShowIdRoute = ShowsShowIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/favorites': typeof FavoritesRoute
+  '/login': typeof LoginRoute
   '/shows/$showId': typeof ShowsShowIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/favorites': typeof FavoritesRoute
+  '/login': typeof LoginRoute
   '/shows/$showId': typeof ShowsShowIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/favorites': typeof FavoritesRoute
+  '/login': typeof LoginRoute
   '/shows/$showId': typeof ShowsShowIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/favorites' | '/shows/$showId'
+  fullPaths: '/' | '/favorites' | '/login' | '/shows/$showId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/favorites' | '/shows/$showId'
-  id: '__root__' | '/' | '/favorites' | '/shows/$showId'
+  to: '/' | '/favorites' | '/login' | '/shows/$showId'
+  id: '__root__' | '/' | '/favorites' | '/login' | '/shows/$showId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FavoritesRoute: typeof FavoritesRoute
+  LoginRoute: typeof LoginRoute
   ShowsShowIdRoute: typeof ShowsShowIdRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FavoritesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shows/$showId': {
       id: '/shows/$showId'
       path: '/shows/$showId'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FavoritesRoute: FavoritesRoute,
+  LoginRoute: LoginRoute,
   ShowsShowIdRoute: ShowsShowIdRoute,
 }
 export const routeTree = rootRouteImport

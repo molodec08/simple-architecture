@@ -5,7 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TV Shows · Simple Architecture</title>
-    <!-- Тема до первого рендера, чтобы не мигала светлая. Логика — в src/shared/lib/theme.ts -->
+    <!-- Читаем тот же ключ, что и стор темы, до первого рендера. -->
     <script>
       try {
         var saved = localStorage.getItem('theme')

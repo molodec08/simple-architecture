@@ -49,6 +49,15 @@ export const ru = {
     genresLabel: 'Фильтр по жанрам',
     allGenres: 'Все жанры',
   },
+  auth: {
+    login: 'Войти',
+    email: 'Email',
+    logout: 'Выйти',
+    invalidEmail: 'Введите корректный email.',
+    loginError: 'Не удалось войти. Попробуйте ещё раз.',
+    logoutError: 'Не удалось выйти. Попробуйте ещё раз.',
+    favoritesRequired: 'Войдите, чтобы пользоваться избранным.',
+  },
   favorites: {
     title: 'Избранное',
     linkLabel: 'Избранное: {{count}}',

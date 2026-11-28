@@ -99,8 +99,8 @@ const catalogPageQuery = (page: number, genre: string | undefined) =>
 ```
 
 Избранное целиком живёт в `components/FavoriteToggle` (запрос, мутация, таски);
-`useFavorites` экспортируется из его `index.ts` для шапки и страницы `/favorites`. Мутация после ответа сбрасывает ключ
-`['favorites']`, и кнопка в шапке, звёздочки и страница избранного обновляются разом.
+`useFavorites` экспортируется из его `index.ts` для шапки и страницы `/favorites`. Мутация после ответа обновляет запрос по ключу
+`['favorites', email]`, и кнопка в шапке, звёздочки и страница избранного обновляются разом.
 
 Если запрос нужен ещё и лоадеру, `queryOptions` экспортируется из `index.ts`
 экрана (`showDetailsQuery` из `shows/-ShowScreen`). Так ключ и функция запроса
@@ -224,13 +224,21 @@ TypeScript тоже сообщит об ошибке.
 | `showsApi.getCatalog(page, genre)`   | `GET /api/shows?page=N&genre=G`           | `ShowsPageDto`, `pageCount: null`        |
 | `showsApi.search(q, page, genre)`    | `GET /api/shows/search?q=…&page=N&genre=G` | `ShowsPageDto`, по 3 на страницу        |
 | `showsApi.getShow(id)`               | `GET /api/shows/:id`                      | `ShowDetailsDto` (с актёрами), 404       |
-| `favoritesApi.getAll()`              | `GET /api/favorites`                      | `ShowDto[]`, новые первыми               |
-| `favoritesApi.toggle(id)`            | `POST /api/favorites/:id/toggle`          | `{ isFavorite, show }`                   |
+| `authApi.session()`                  | `GET /api/auth/session`                   | `{ user: { email } \| null }`            |
+| `authApi.login(email)`               | `POST /api/auth/login`, JSON `{ email }`   | `{ user: { email } }`, HttpOnly cookie   |
+| `authApi.logout()`                   | `POST /api/auth/logout`                   | `{ user: null }`, завершает сессию       |
+| `favoritesApi.getAll(email)`              | `GET /api/favorites`                      | `ShowDto[]`, новые первыми               |
+| `favoritesApi.toggle(email, id)`            | `POST /api/favorites/:id/toggle`          | `{ isFavorite, show }`                   |
 
 `page` везде начинается с 1. Страница каталога — страница индекса TVmaze (до 250
 сериалов), жанр фильтруется внутри неё: у TVmaze нет фильтра по жанру, а страницы
 индекса — диапазоны id с пропусками, так что «ровные» страницы по N штук без загрузки
 всех предыдущих не посчитать. Ответы TVmaze backend кеширует на 5 минут.
 
-Ошибки: 400 — кривые параметры, 404 — сериала нет, 429 — лимит TVmaze,
+Сессия использует cookie того же origin. Для production разместите frontend и API
+за общим HTTPS origin. Гостевые запросы к избранному получают 401. Клиент передаёт ожидаемый аккаунт
+в `X-Favorites-Account`. При несовпадении сервер тоже возвращает 401, а клиент
+заново загружает сессию.
+
+Ошибки: 400 — некорректные параметры, 404 — сериала нет, 429 — лимит TVmaze,
 502 — TVmaze недоступен. Документация TVmaze: https://www.tvmaze.com/api

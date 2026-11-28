@@ -47,6 +47,15 @@ export const en: Translations = {
     genresLabel: 'Filter by genre',
     allGenres: 'All genres',
   },
+  auth: {
+    login: 'Sign in',
+    email: 'Email',
+    logout: 'Sign out',
+    invalidEmail: 'Enter a valid email address.',
+    loginError: 'Could not sign in. Please try again.',
+    logoutError: 'Could not sign out. Please try again.',
+    favoritesRequired: 'Sign in to use favorites.',
+  },
   favorites: {
     title: 'Favorites',
     linkLabel: 'Favorites: {{count}}',
